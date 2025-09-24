@@ -62,5 +62,32 @@ Los requerimientos funcionales del sistema de traducen en las siguientes histori
 - HU – 22: “Como proveedor, quiero actualizar mi catálogo de productos para que los restaurantes tengan información actualizada.” 
 - HU – 23: “Como proveedor, quiero notificar la disponibilidad de ingredientes para evitar retrasos en los pedidos.”
 
+## 5. Control de cambios:
 
+| ID       | C1                                                                 |
+|----------|---------------------------------------------------------------------|
+| Tipo     | Infraestructura                                                         |
+| Cambio   | Desplegar backend en AWS EC2 (t2.micro Free Tier) en lugar de Elastic Beanstalk.                 |
+| Impacto  | Mayor control manual en configuración y despliegue, pero reducción de costos al mantenerse dentro del Free Tier.        |
+| Decisión | Usar EC2 t2.micro con Spring Boot instalado directamente.    |
 
+| ID       | C2                                                                 |
+|----------|---------------------------------------------------------------------|
+| Tipo     | Base de datos                                                         |
+| Cambio   | Implementar RDS PostgreSQL en una sola AZ (Free Tier).                 |
+| Impacto  | Riesgo de indisponibilidad si la zona falla, pero se asegura base de datos gestionada sin costos.       |
+| Decisión | Mantener PostgreSQL en RDS Free Tier (db.t2.micro) como primera versión.   |
+
+| ID       | C3                                                                 |
+|----------|---------------------------------------------------------------------|
+| Tipo     | DevOps / CI-CD                                                         |
+| Cambio   | Eliminar Jenkins y usar solo GitHub Actions para automatizar pruebas y despliegues.                 |
+| Impacto  | Menor flexibilidad frente a pipelines complejos, pero reducción de uso de instancias EC2 adicionales y cero costo.       |
+| Decisión | Adoptar GitHub Actions como única herramienta de CI/CD en la versión inicial. |
+
+| ID       | C4                                                                 |
+|----------|---------------------------------------------------------------------|
+| Tipo     | Almacenamiento                                                         |
+| Cambio   | Utilizar AWS S3 Free Tier para imágenes de recetas.                 |
+| Impacto  | Se agrega dependencia externa para manejo de imágenes, pero se obtiene almacenamiento escalable y gratuito.      |
+| Decisión | Configurar bucket en S3 Free Tier (5 GB gratis) para la primera versión. |
