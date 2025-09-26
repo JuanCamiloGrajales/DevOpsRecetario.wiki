@@ -8,7 +8,7 @@
 
 | Nombre       | Rol                    |
 |--------------|------------------------|
-| Juan Camilo Grajales Lasso | Scrum Master           
+| Juan Camilo Grajales Lasso | Lider de Squad           
 | Isabela Giraldo Vargas | DevOps          |
 
 ## 2. Contexto del problema
